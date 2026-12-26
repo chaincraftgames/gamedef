@@ -20,7 +20,7 @@
  * 11. HiddenPieceIds    — warns when an authored catalog id identifies a piece with hidden properties
  *
  * Usage:
- *   import { validate } from "@chaincraft/gamedef/validator";
+ *   import { validate } from "@chaincraftgames/gamedef/validator";
  *   const result = validate(rawSpec);
  *   if (!result.valid) console.error(result.errors);
  */

@@ -1,5 +1,5 @@
 {
-  "name": "@chaincraft/gamedef",
+  "name": "@chaincraftgames/gamedef",
   "version": "0.1.0",
   "private": true,
   "description": "ChainCraft modular game spec — Zod schemas, TypeScript types, and validator",

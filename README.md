@@ -1,4 +1,4 @@
-# @chaincraft/gamedef
+# @chaincraftgames/gamedef
 
 Modular game specification for ChainCraft — Zod schemas, TypeScript types, and a
 validator library. This is the contract between all ChainCraft systems that produce
@@ -19,16 +19,16 @@ modules as empty.
 
 ```ts
 // Schemas, types, and top-level spec
-import { ModularGameSpecSchema, type ModularGameSpec } from "@chaincraft/gamedef";
+import { ModularGameSpecSchema, type ModularGameSpec } from "@chaincraftgames/gamedef";
 
 // Individual module schemas
-import { FlowModuleSchema, ActionsModuleSchema } from "@chaincraft/gamedef";
+import { FlowModuleSchema, ActionsModuleSchema } from "@chaincraftgames/gamedef";
 
 // Mechanic schemas
-import { ScoreTrackMechanicSchema, ChargesMechanicSchema } from "@chaincraft/gamedef";
+import { ScoreTrackMechanicSchema, ChargesMechanicSchema } from "@chaincraftgames/gamedef";
 
 // Validator
-import { validate } from "@chaincraft/gamedef/validator";
+import { validate } from "@chaincraftgames/gamedef/validator";
 ```
 
 ## Spec modules
@@ -85,7 +85,7 @@ The validator runs schema validation first, then a list of modular `SpecValidato
 To add a new validator: implement `SpecValidator` in `src/validator/validators/` and append an instance to the `VALIDATORS` list in `src/validator/index.ts`.
 
 ```ts
-import { validate } from "@chaincraft/gamedef/validator";
+import { validate } from "@chaincraftgames/gamedef/validator";
 
 const result = validate(rawSpec); // rawSpec: unknown (JSON/YAML parse output)
 if (!result.valid) {
@@ -103,7 +103,7 @@ This package does not need to be published to npm. Add it as a file dependency:
 
 ```json
 "dependencies": {
-  "@chaincraft/gamedef": "file:../gamedef"
+  "@chaincraftgames/gamedef": "file:../gamedef"
 }
 ```
 

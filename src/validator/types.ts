@@ -1,5 +1,5 @@
 /**
- * Shared validator types for @chaincraft/gamedef.
+ * Shared validator types for @chaincraftgames/gamedef.
  *
  * A SpecValidator is a focused, single-responsibility check run against a
  * fully Zod-parsed ModularGameSpec. Validators are collected into a list and
