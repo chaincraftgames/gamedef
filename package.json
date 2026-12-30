@@ -38,7 +38,7 @@
     "game-spec",
     "zod"
   ],
-  "license": "MIT",
+  "license": "Apache-2.0",
   "dependencies": {
     "js-yaml": "^4.2.0",
     "zod": "4.4.3"
