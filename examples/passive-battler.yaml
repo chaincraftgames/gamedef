@@ -33,12 +33,11 @@
 # passives at once. This is a coverage game, not a designed one.
 # ---------------------------------------------------------------------------
 
+# Two player card battler built as an acceptance test for reactive passive
+# effects. Each side plays cards that damage the opponent; three class
+# passives (armor, bleed, kindle) modify or react to that damage.
 metadata:
   name: "Passive Battler"
-  description: >-
-    Two player card battler built as an acceptance test for reactive passive
-    effects. Each side plays cards that damage the opponent; three class
-    passives (armor, bleed, kindle) modify or react to that damage.
   playerCount:
     min: 2
     max: 2
@@ -404,7 +403,8 @@ inventories:
         kind: game
       accepts:
         - card
-      visibility: count-only
+      visibility: never
+      countVisibility: always
       structure: stack
       description: Shared staging pile, shuffled at setup, emptied into the two sides.
     - id: deck
@@ -413,7 +413,8 @@ inventories:
         kind: player
       accepts:
         - card
-      visibility: count-only
+      visibility: never
+      countVisibility: always
       structure: stack
       description: This side's own draw deck, dealt from the shared catalog at setup.
     - id: hand

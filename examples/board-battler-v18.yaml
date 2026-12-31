@@ -267,16 +267,15 @@
 #     see FG-010.
 # ---------------------------------------------------------------------------
 
+# Two player board battler on a real 30-card set: three classes plus
+# neutrals, energy that ramps and refills each round, a draw step, a hand
+# cap, and bound lifesteal and thorns passives. Built on board-battler.yaml
+# for Card 418. v3 (Card 425) adds top-level preconditions to every
+# non-draw action so an action with no legal input is never offered. v4 (Card 429)
+# starts the energy ramp one higher so round 1 opens at energy 2. v10 ends
+# the match after any turn that leaves a player at 0 life.
 metadata:
   name: "Board Battler v4"
-  description: >-
-    Two player board battler on a real 30-card set: three classes plus
-    neutrals, energy that ramps and refills each round, a draw step, a hand
-    cap, and bound lifesteal and thorns passives. Built on board-battler.yaml
-    for Card 418. v3 (Card 425) adds top-level preconditions to every
-    non-draw action so an action with no legal input is never offered. v4 (Card 429)
-    starts the energy ramp one higher so round 1 opens at energy 2. v10 ends
-    the match after any turn that leaves a player at 0 life.
   playerCount:
     min: 2
     max: 2
@@ -545,25 +544,25 @@ effects:
     # owner's next turn is next round (thawed at the next round's end).
     - id: freezeTick
       effect: update
-      pieces: { inventory: field, select: all, filter: "piece.property.frozenRounds > 0" }
+      pieces: { player: all, inventory: field, select: all, filter: "piece.property.frozenRounds > 0" }
       property: frozenRounds
       value: { delta: -1 }
 
     - id: thawAll
       effect: update
-      pieces: { inventory: field, select: all, filter: "piece.property.frozenRounds == 0" }
+      pieces: { player: all, inventory: field, select: all, filter: "piece.property.frozenRounds == 0" }
       property: frozen
       value: false
 
     - id: readyAll
       effect: update
-      pieces: { inventory: field, select: all }
+      pieces: { player: all, inventory: field, select: all }
       property: attackedThisTurn
       value: false
 
     - id: wakeAll
       effect: update
-      pieces: { inventory: field, select: all }
+      pieces: { player: all, inventory: field, select: all }
       property: playedThisTurn
       value: false
 

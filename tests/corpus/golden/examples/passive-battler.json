@@ -1,0 +1,571 @@
+{
+  "valid": true,
+  "spec": {
+    "metadata": {
+      "name": "Passive Battler",
+      "playerCount": {
+        "min": 2,
+        "max": 2
+      }
+    },
+    "players": {
+      "roles": [
+        {
+          "id": "warrior",
+          "description": "Soaks hits. Carries ARMOR, which reduces incoming damage before it lands.",
+          "assignment": {
+            "method": "player-choice",
+            "description": "Chosen with the player's deck, before the match. No flow phase presents this choice today."
+          },
+          "visibility": {
+            "type": "public"
+          },
+          "passives": [
+            {
+              "id": "armor",
+              "trigger": {
+                "kind": "state-write",
+                "scope": "target",
+                "path": "player.property.life",
+                "direction": "decrease"
+              },
+              "effects": [
+                {
+                  "effect": "adjust",
+                  "adjustment": {
+                    "delta": 2
+                  }
+                }
+              ]
+            },
+            {
+              "id": "bleedWarrior",
+              "trigger": {
+                "kind": "move",
+                "scope": "actor",
+                "fromInventory": [
+                  "hand"
+                ]
+              },
+              "effects": [
+                {
+                  "effect": "set-state",
+                  "path": "player.property.life",
+                  "value": {
+                    "delta": {
+                      "var": "player.property.bleed",
+                      "negate": true
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "thief",
+          "description": "Wounds. Thief cards in the catalog add to their target's bleed stack on top of their damage.",
+          "assignment": {
+            "method": "player-choice",
+            "description": "Chosen with the player's deck, before the match. No flow phase presents this choice today."
+          },
+          "visibility": {
+            "type": "public"
+          },
+          "passives": [
+            {
+              "id": "bleedThief",
+              "trigger": {
+                "kind": "move",
+                "scope": "actor",
+                "fromInventory": [
+                  "hand"
+                ]
+              },
+              "effects": [
+                {
+                  "effect": "set-state",
+                  "path": "player.property.life",
+                  "value": {
+                    "delta": {
+                      "var": "player.property.bleed",
+                      "negate": true
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mage",
+          "description": "Escalates. Carries KINDLE: being damaged raises spellPower, and spellPower is added to every card this player plays.",
+          "assignment": {
+            "method": "player-choice",
+            "description": "Chosen with the player's deck, before the match. No flow phase presents this choice today."
+          },
+          "visibility": {
+            "type": "public"
+          },
+          "passives": [
+            {
+              "id": "kindleGain",
+              "trigger": {
+                "kind": "state-write",
+                "scope": "target",
+                "path": "player.property.life",
+                "direction": "decrease"
+              },
+              "effects": [
+                {
+                  "effect": "set-state",
+                  "path": "player.property.spellPower",
+                  "value": {
+                    "delta": 1
+                  }
+                }
+              ]
+            },
+            {
+              "id": "kindleStrike",
+              "trigger": {
+                "kind": "state-write",
+                "scope": "actor",
+                "path": "player.property.life",
+                "direction": "decrease"
+              },
+              "effects": [
+                {
+                  "effect": "adjust",
+                  "adjustment": {
+                    "delta": {
+                      "var": "player.property.spellPower",
+                      "negate": true
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "bleedMage",
+              "trigger": {
+                "kind": "move",
+                "scope": "actor",
+                "fromInventory": [
+                  "hand"
+                ]
+              },
+              "effects": [
+                {
+                  "effect": "set-state",
+                  "path": "player.property.life",
+                  "value": {
+                    "delta": {
+                      "var": "player.property.bleed",
+                      "negate": true
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "gamepieceTypes": {
+      "types": [
+        {
+          "id": "card",
+          "category": "card",
+          "description": "An attack card. Its damage is the number that matters; bleed is 1 only on thief cards and 0 everywhere else.",
+          "properties": [
+            {
+              "id": "damage",
+              "label": "Damage",
+              "type": {
+                "kind": "number",
+                "min": 0,
+                "max": 9
+              },
+              "mutable": false,
+              "visibility": "always"
+            },
+            {
+              "id": "bleed",
+              "label": "Bleed",
+              "type": {
+                "kind": "number",
+                "min": 0,
+                "max": 9
+              },
+              "mutable": false,
+              "visibility": "always"
+            },
+            {
+              "id": "className",
+              "label": "Class",
+              "type": {
+                "kind": "string"
+              },
+              "mutable": false,
+              "visibility": "always"
+            }
+          ],
+          "hasFaceState": false,
+          "exhaustible": false,
+          "orientationCount": 1
+        }
+      ]
+    },
+    "inventories": {
+      "types": [
+        {
+          "id": "library",
+          "label": "Library",
+          "scope": {
+            "kind": "game"
+          },
+          "accepts": [
+            "card"
+          ],
+          "visibility": "never",
+          "countVisibility": "always",
+          "structure": "stack",
+          "description": "Shared staging pile, shuffled at setup, emptied into the two sides."
+        },
+        {
+          "id": "deck",
+          "label": "Deck",
+          "scope": {
+            "kind": "player"
+          },
+          "accepts": [
+            "card"
+          ],
+          "visibility": "never",
+          "countVisibility": "always",
+          "structure": "stack",
+          "description": "This side's own draw deck, dealt from the shared catalog at setup."
+        },
+        {
+          "id": "hand",
+          "label": "Hand",
+          "scope": {
+            "kind": "player"
+          },
+          "accepts": [
+            "card"
+          ],
+          "visibility": "owner",
+          "structure": "none",
+          "description": "This side's hand."
+        },
+        {
+          "id": "discard",
+          "label": "Discard",
+          "scope": {
+            "kind": "game"
+          },
+          "accepts": [
+            "card"
+          ],
+          "visibility": "always",
+          "structure": "none",
+          "description": "Every card played by either side."
+        }
+      ]
+    },
+    "state": {
+      "player": {
+        "properties": [
+          {
+            "id": "life",
+            "type": {
+              "kind": "number",
+              "min": 0,
+              "max": 20
+            },
+            "default": 20,
+            "description": "Life total. Reaching 0 does not end the match today; see the ISSUE 9 block in the flow module below."
+          },
+          {
+            "id": "bleed",
+            "type": {
+              "kind": "number",
+              "min": 0
+            },
+            "default": 0,
+            "description": "Stacking wound. Grown by thief cards (live). Docked from life by the bleed passive (proposal). Never decays, and nothing on a clock ever touches it."
+          },
+          {
+            "id": "spellPower",
+            "type": {
+              "kind": "number",
+              "min": 0
+            },
+            "default": 0,
+            "description": "Raised by the kindle passive (proposal) when this player is damaged, and added to this player's outgoing damage by the same passive. Nothing shipped writes this today."
+          }
+        ]
+      }
+    },
+    "effects": {
+      "effects": [
+        {
+          "effect": "move",
+          "from": {
+            "inventory": "game:unassigned",
+            "select": "all",
+            "ofType": "card"
+          },
+          "to": {
+            "inventory": "library"
+          },
+          "id": "fillLibrary"
+        },
+        {
+          "effect": "shuffle",
+          "inventory": "library",
+          "id": "shuffleLibrary"
+        },
+        {
+          "effect": "distribute",
+          "from": {
+            "inventory": "library",
+            "select": "top"
+          },
+          "to": {
+            "inventory": "hand"
+          },
+          "count": 2,
+          "style": "round-robin",
+          "id": "dealHands"
+        },
+        {
+          "effect": "distribute",
+          "from": {
+            "inventory": "library",
+            "select": "top"
+          },
+          "to": {
+            "inventory": "deck"
+          },
+          "count": 2,
+          "style": "round-robin",
+          "id": "dealDecks"
+        },
+        {
+          "effect": "message",
+          "to": "all",
+          "template": "Both sides start at 20 life. Play a card to damage your opponent. Most life remaining after three rounds wins.",
+          "id": "announceStart"
+        }
+      ]
+    },
+    "actions": {
+      "actions": [
+        {
+          "id": "playCard",
+          "label": "Play a Card",
+          "description": "Play one card from your hand. It damages your opponent, adds its bleed to them, and then you draw a replacement.",
+          "steps": [
+            {
+              "input": "card",
+              "type": {
+                "kind": "gamepiece-select",
+                "inventory": "hand",
+                "ofType": "card",
+                "fromPlayer": "actor"
+              },
+              "label": "Choose a card to play"
+            },
+            {
+              "effect": "move",
+              "from": {
+                "inventory": "hand",
+                "select": {
+                  "id": {
+                    "param": "card"
+                  }
+                }
+              },
+              "to": {
+                "inventory": "discard"
+              }
+            },
+            {
+              "effect": "set-state",
+              "source": {
+                "param": "card"
+              },
+              "path": "player.property.life",
+              "value": {
+                "delta": {
+                  "var": "source.property.damage",
+                  "negate": true
+                }
+              },
+              "target": "all-other"
+            },
+            {
+              "effect": "set-state",
+              "source": {
+                "param": "card"
+              },
+              "path": "player.property.bleed",
+              "value": {
+                "delta": {
+                  "var": "source.property.bleed"
+                }
+              },
+              "target": "all-other"
+            },
+            {
+              "effect": "move",
+              "from": {
+                "inventory": "deck",
+                "select": "top"
+              },
+              "to": {
+                "inventory": "hand"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "flow": {
+      "root": {
+        "kind": "game",
+        "label": "Passive Battler",
+        "hooks": {
+          "onEnter": [
+            {
+              "effectRef": "fillLibrary"
+            },
+            {
+              "effectRef": "shuffleLibrary"
+            },
+            {
+              "effectRef": "dealHands"
+            },
+            {
+              "effectRef": "dealDecks"
+            },
+            {
+              "effectRef": "announceStart"
+            }
+          ]
+        },
+        "children": [
+          {
+            "kind": "loop",
+            "id": "rounds",
+            "label": "Rounds",
+            "count": 3,
+            "children": [
+              {
+                "kind": "turn",
+                "id": "attack",
+                "label": "Play a card",
+                "actor": "all",
+                "turnOrder": {
+                  "kind": "seat",
+                  "direction": "clockwise"
+                },
+                "grammar": {
+                  "kind": "action",
+                  "ref": "playCard"
+                }
+              }
+            ]
+          }
+        ],
+        "winConditions": [
+          {
+            "rule": "ranking",
+            "property": "player.property.life",
+            "order": "highest",
+            "tiebreak": "all-win"
+          }
+        ]
+      }
+    },
+    "catalog": {
+      "entries": [
+        {
+          "id": "serratedEdge",
+          "typeId": "card",
+          "properties": {
+            "damage": 2,
+            "bleed": 1,
+            "className": "thief"
+          }
+        },
+        {
+          "id": "cleave",
+          "typeId": "card",
+          "properties": {
+            "damage": 4,
+            "bleed": 0,
+            "className": "warrior"
+          }
+        },
+        {
+          "id": "hammerBlow",
+          "typeId": "card",
+          "properties": {
+            "damage": 5,
+            "bleed": 0,
+            "className": "warrior"
+          }
+        },
+        {
+          "id": "ember",
+          "typeId": "card",
+          "properties": {
+            "damage": 2,
+            "bleed": 0,
+            "className": "mage"
+          }
+        },
+        {
+          "id": "arcBolt",
+          "typeId": "card",
+          "properties": {
+            "damage": 3,
+            "bleed": 0,
+            "className": "mage"
+          }
+        },
+        {
+          "id": "firestorm",
+          "typeId": "card",
+          "properties": {
+            "damage": 4,
+            "bleed": 0,
+            "className": "mage"
+          }
+        },
+        {
+          "id": "shieldBash",
+          "typeId": "card",
+          "properties": {
+            "damage": 3,
+            "bleed": 0,
+            "className": "warrior"
+          }
+        },
+        {
+          "id": "gutCut",
+          "typeId": "card",
+          "properties": {
+            "damage": 3,
+            "bleed": 1,
+            "className": "thief"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -159,7 +159,7 @@ npm run build           # tsc → dist/
 npm test                # all tests
 npm run test:spec       # schema tests only
 npm run test:validator  # validator tests only
-npm run corpus:record   # re-record the golden files after an intended schema change
+npm run corpus:record   # preview golden-file changes; add `-- --write` to save them
 ```
 
 ## Structure
@@ -182,6 +182,7 @@ scripts/         # corpus recording
 The contribution process is still being set up, and we aren't accepting outside pull
 requests yet. To request a feature or propose syntax, open an issue describing the game
 rule you can't express today and, if you have one, the YAML you would like to write.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

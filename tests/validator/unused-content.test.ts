@@ -365,19 +365,10 @@ describe("example specs", () => {
   const loaded = readdirSync(dir, { recursive: true, encoding: "utf-8" })
     .filter((f) => f.endsWith(".yaml"))
     .map((file) => ({ file, result: validate(load(readFileSync(join(dir, file), "utf-8"))) }));
-  // Legacy-format files under memory/ and spades/ are not valid specs today; the examples suite covers validity.
   const valid = loaded.filter((e) => e.result.valid);
-  const EXPECTED_INVALID = [
-    "board-battler-v18.yaml",
-    "memory/memory.yaml",
-    "memory/memory_deck.yaml",
-    "passive-battler.yaml",
-    "spades/spades.yaml",
-    "standard_deck.yaml",
-  ];
 
-  it("skips only the known-invalid examples", () => {
-    expect(loaded.filter((e) => !e.result.valid).map((e) => e.file).sort()).toEqual(EXPECTED_INVALID);
+  it("has no invalid examples", () => {
+    expect(loaded.filter((e) => !e.result.valid).map((e) => e.file)).toEqual([]);
   });
 
   it("covers the full-spec examples", () => {
