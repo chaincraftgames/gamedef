@@ -212,7 +212,6 @@ export type IntRange = z.infer<typeof IntRangeSchema>;
 export const ConditionExpressionSchema = z.string().describe(
   "An infix condition expression compiled to a TypeScript predicate by the game compiler. " +
     "Operators: >, >=, <, <=, ==, != (comparisons); and, or, not (boolean); +, -, *, /, % (arithmetic; % is mathematical modulo). " +
-    "Variants &&/||/= are normalised automatically. " +
     "Paths: game.property.<id>, actor.id, actor.seat (1-based seat number, 1 for the first player), actor.property.<id>, " +
     "player.id / player.seat / player.property.<id> (player-filter context or inside an aggregator over players), " +
     "piece.id / piece.property.<id> / piece.typeId / piece.faceValue / piece.faceUp (gamepiece-filter context or inside an aggregator over an inventory), " +

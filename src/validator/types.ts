@@ -18,6 +18,7 @@ export const ValidationCode = {
   FaceTable: "face-table",
   FaceState: "face-state",
   ActorContext: "actor-context",
+  Expression: "expression",
   InvalidTemplateToken: "invalid-template-token",
   UnsupportedSpecVersion: "unsupported-spec-version",
   UnusedEffect: "unused-effect",
